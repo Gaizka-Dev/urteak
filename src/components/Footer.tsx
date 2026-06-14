@@ -8,33 +8,6 @@ const TY   = 155    // text baseline-y
 const FS   = 70     // font-size
 const FONT = '"Titan One", "Bangers", cursive'
 
-// ── Paint drips ──────────────────────────────────────────────────────────────
-const DRIPS = [
-  { cx:  62, h: 40, tw: 5, bw:  9, c: 'white'   },
-  { cx: 172, h: 58, tw: 7, bw: 12, c: '#1a3a5c' },
-  { cx: 295, h: 28, tw: 4, bw:  8, c: 'white'   },
-  { cx: 430, h: 52, tw: 8, bw: 13, c: '#f0b800' },
-  { cx: 570, h: 44, tw: 5, bw:  9, c: 'white'   },
-  { cx: 700, h: 66, tw: 7, bw: 12, c: '#1a3a5c' },
-  { cx: 848, h: 34, tw: 6, bw: 10, c: 'white'   },
-  { cx: 985, h: 56, tw: 7, bw: 12, c: '#1a3a5c' },
-  { cx:1118, h: 42, tw: 5, bw:  9, c: '#f0b800' },
-  { cx:1248, h: 30, tw: 4, bw:  8, c: 'white'   },
-  { cx:1390, h: 38, tw: 5, bw:  9, c: 'white'   },
-]
-
-// Organic drip: narrow at the top (tw), bulges (bw), pointed tip at bottom
-function dripPath(cx: number, sy: number, h: number, tw: number, bw: number): string {
-  const hw = bw / 2
-  const ht = tw / 2
-  return [
-    `M ${cx - ht} ${sy}`,
-    `C ${cx - hw} ${sy + h * 0.33}  ${cx - hw * 0.85} ${sy + h * 0.65}  ${cx} ${sy + h}`,
-    `C ${cx + hw * 0.85} ${sy + h * 0.65}  ${cx + hw} ${sy + h * 0.33}  ${cx + ht} ${sy}`,
-    'Z',
-  ].join(' ')
-}
-
 // Shared SVG text attributes (same across ALL layers so the clipPath aligns)
 const TP = {
   x:          TX,
