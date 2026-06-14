@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0d0d1a;
+    color: #ffffff;
+    font-family: 'Exo 2', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Intro screen transitions ─── */
+.intro-enter {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.intro-leave {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ─── Neon text glow helpers ─── */
+.glow-pink {
+  text-shadow: 0 0 10px #ff006e, 0 0 20px #ff006e, 0 0 40px #ff006e;
+}
+
+.glow-blue {
+  text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff;
+}
+
+.glow-lime {
+  text-shadow: 0 0 10px #a8ff00, 0 0 20px #a8ff00, 0 0 40px #a8ff00;
+}
+
+.glow-orange {
+  text-shadow: 0 0 10px #ff6b00, 0 0 20px #ff6b00, 0 0 40px #ff6b00;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff006e;
+  border-radius: 3px;
+}
+
+/* ─── Leaflet map fix ─── */
+.leaflet-container {
+  background: #1a1a35 !important;
+  border-radius: 0.75rem;
+}
+
+/* ─── Star twinkling variants ─── */
+.star-a { animation: twinkle 2.1s ease-in-out infinite; }
+.star-b { animation: twinkle 3.4s ease-in-out infinite 0.7s; }
+.star-c { animation: twinkle 1.8s ease-in-out infinite 1.3s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ─── Countdown digit boxes ─── */
+.digit-box {
+  background: linear-gradient(135deg, #14142a 0%, #1e1e3a 100%);
+  border: 1px solid #2a2a4a;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ─── Activity cards ─── */
+.activity-card {
+  background: linear-gradient(135deg, #14142a 0%, #1a1a35 100%);
+  border: 1px solid #2a2a4a;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #ff006e;
+  box-shadow: 0 8px 30px rgba(255, 0, 110, 0.25);
+}
+
+/* ─── Shooting stars ─── */
+/*
+  --sa: angle (e.g. -28deg)
+  --sx / --sy: translation at end (e.g. 55vw / 22vh)
+  Stars are invisible for ~85 % of the cycle, then flash across and fade.
+*/
+@keyframes shootStar {
+  /* invisible & static at origin */
+  0%   { transform: translateX(0)        translateY(0)        rotate(var(--sa)); opacity: 0; }
+  /* still at origin — star begins moving here but is still invisible */
+  2%   { transform: translateX(0)        translateY(0)        rotate(var(--sa)); opacity: 0; }
+  /* flash in */
+  4.5% { opacity: 1; }
+  /* travel across sky */
+  13%  { transform: translateX(var(--sx)) translateY(var(--sy)) rotate(var(--sa)); opacity: 0.88; }
+  /* quick fade out */
+  16%  { transform: translateX(var(--sx)) translateY(var(--sy)) rotate(var(--sa)); opacity: 0; }
+  /* slowly drift back invisible — the "jump" is unnoticed */
+  100% { transform: translateX(0)        translateY(0)        rotate(var(--sa)); opacity: 0; }
+}
+
+.shooting-star {
+  position: absolute;
+  height: 1.5px;
+  /* head is on the RIGHT (direction of travel); trail fades left */
+  background: linear-gradient(90deg,
+    transparent           0%,
+    transparent          20%,
+    rgba(180,215,255,0.05) 38%,
+    rgba(210,235,255,0.25) 58%,
+    rgba(240,250,255,0.72) 82%,
+    rgba(255,255,255,0.95) 93%,
+    rgba(210,235,255,0.65) 100%
+  );
+  animation: shootStar linear infinite;
+  pointer-events: none;
+}
+
+.shooting-star-nucleus {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #cce8ff 55%, transparent 100%);
+  box-shadow:
+    0 0 3px 2px rgba(200,225,255,0.95),
+    0 0 9px 4px rgba(180,215,255,0.5),
+    0 0 20px 8px rgba(150,200,255,0.2);
+}
+
+/* ─── Section divider ─── */
+.section-divider {
+  background: linear-gradient(90deg, transparent, #ff006e, #00d4ff, #a8ff00, transparent);
+  height: 2px;
+  width: 100%;
+  opacity: 0.5;
+}
